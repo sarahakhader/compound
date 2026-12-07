@@ -6,7 +6,6 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import TextCursorProximity from "@/components/ui/text-cursor-proximity"
 import { motion, AnimatePresence } from "motion/react"
-import { WORK } from "@/data/work"
 
 const HELLOS = [
   "Hello", "Bonjour", "Hola", "Ciao", "Hallo", "Olá",
@@ -15,7 +14,6 @@ const HELLOS = [
 ]
 
 /* Homepage shows a short preview; the full set lives at /work */
-const SELECTED_WORK = WORK.slice(0, 4)
 
 function CyclingHello() {
   const [index, setIndex] = useState(0)
@@ -188,16 +186,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     gsap.from(".fs-item", {
       scrollTrigger: { trigger: ".fs-grid", start: "top 85%" },
       opacity: 0, y: 24, duration: 0.7, ease: "power3.out", stagger: 0.08,
-    })
-
-    /* Selected Work */
-    gsap.from(".sw-tag, .sw-sub", {
-      scrollTrigger: { trigger: "#selected-work", start: "top 85%" },
-      opacity: 0, y: 18, duration: 0.7, ease: "power3.out", stagger: 0.08,
-    })
-    gsap.from(".sw-card", {
-      scrollTrigger: { trigger: ".sw-grid", start: "top 85%" },
-      opacity: 0, y: 34, duration: 0.8, ease: "power3.out", stagger: 0.1,
     })
 
     /* Final CTA */
@@ -544,30 +532,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
             <div key={s.name} className="cb-block" style={{ background: s.hex }} />
           ))}
         </div>
-      </section>
-
-      {/* ══ SELECTED WORK ════════════════════════════ */}
-      <section id="selected-work" className="sw-section">
-        <div className="sw-top">
-          <p className="sw-tag">Selected Work</p>
-          <p className="sw-sub">Worlds composed by Compound: commissioned and conceptual.</p>
-        </div>
-        <div className="sw-grid">
-          {SELECTED_WORK.map(p => (
-            <Link key={p.slug} href={`/work/${p.slug}`} className="sw-card" style={{ background: p.hex }}>
-              <span className="sw-card-badge">{p.status}</span>
-              <div className="sw-card-text">
-                <h3 className="sw-card-title">{p.title}</h3>
-                <p className="sw-card-meta">{p.category} · {p.location} · {p.year}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <Link href="/work" className="cta-link sw-cta">
-          <span className="cta-word">View all</span>
-          <span className="cta-word">work</span>
-          <span className="cta-arrow">↗</span>
-        </Link>
       </section>
 
       {/* ══ FINAL CTA ════════════════════════════════ */}
