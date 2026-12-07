@@ -613,8 +613,8 @@ nav {
   color: var(--acid); font-weight: 600; margin-bottom: 1.4rem;
 }
 .wed-body {
-  font-family: var(--sans); font-style: normal; font-weight: 500;
-  font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.4;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.25;
   color: var(--linen); max-width: 30ch; margin-bottom: 2.6rem;
 }
 /* Wedding services: bold run-on line, lime star before each item */
