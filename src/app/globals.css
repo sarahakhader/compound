@@ -623,7 +623,7 @@ nav {
   display: flex; flex-wrap: wrap; align-items: baseline;
   gap: .15em 0; max-width: 1100px;
   margin-bottom: 3.4rem;
-  font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: 1.12;
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem); line-height: 1.25;
 }
 .wed-list li {
   display: inline-flex; align-items: baseline;
@@ -891,7 +891,7 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
       linear-gradient(rgba(16,12,10,.62), rgba(16,12,10,.62)),
       url('/wed-leaves.jpg');
   }
-  .wed-list { font-size: clamp(1.45rem, 7vw, 2rem); }
+  .wed-list { font-size: clamp(1.1rem, 5.2vw, 1.4rem); }
 
   /* Five Senses */
   .fs-section { padding: 1.5rem 1.5rem 5.5rem; }
