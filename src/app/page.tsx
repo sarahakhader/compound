@@ -396,22 +396,22 @@ const plLogoRef = useRef<SVGSVGElement>(null)
         <ol className="wwd-index">
           <li className="wwd-row">
             <span className="wwd-num">01</span>
-            <h3 className="wwd-title">Creative <em>Direction</em></h3>
+            <h3 className="wwd-title">Creative Direction</h3>
             <p className="wwd-desc">Concept development, art direction, visual identity, mood and material direction, creative strategy.</p>
           </li>
           <li className="wwd-row">
             <span className="wwd-num">02</span>
-            <h3 className="wwd-title">Events <em>&amp;</em> Experiences</h3>
+            <h3 className="wwd-title">Events &amp; Experiences</h3>
             <p className="wwd-desc">Weddings, private dinners, pop-ups, brand activations, launches, installations.</p>
           </li>
           <li className="wwd-row">
             <span className="wwd-num">03</span>
-            <h3 className="wwd-title">Spatial <em>Design</em></h3>
+            <h3 className="wwd-title">Spatial Design</h3>
             <p className="wwd-desc">Tablescapes, florals and materiality, signage, spatial styling, guest experience, environmental details.</p>
           </li>
           <li className="wwd-row">
             <span className="wwd-num">04</span>
-            <h3 className="wwd-title">Brand <em>Worlds</em></h3>
+            <h3 className="wwd-title">Brand Worlds</h3>
             <p className="wwd-desc">Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
           </li>
         </ol>

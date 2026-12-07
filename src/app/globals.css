@@ -578,19 +578,15 @@ nav {
   align-self: start; padding-top: .9em;
 }
 .wwd-title {
-  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(2rem, 4.6vw, 4.4rem);
-  line-height: .92; letter-spacing: -.035em; color: var(--linen);
-  transition: color .35s;
-}
-.wwd-title em {
   font-family: var(--serif); font-style: italic; font-weight: 500;
-  text-transform: none; letter-spacing: -.01em; font-size: 1.08em;
+  font-size: clamp(2.4rem, 5.4vw, 5.2rem);
+  line-height: .95; letter-spacing: -.015em; color: var(--linen);
+  transition: color .35s;
 }
 .wwd-row:hover .wwd-title { color: var(--acid); }
 .wwd-desc {
   font-family: var(--sans); font-size: clamp(1rem, 1.25vw, 1.15rem);
-  line-height: 1.5; color: #FF8A3D; opacity: 1; font-weight: 700; max-width: 34ch;
+  line-height: 1.5; color: var(--linen); opacity: 1; font-weight: 700; max-width: 34ch;
   text-shadow: 0 1px 12px rgba(0,8,60,.55);
 }
 .wwd-signoff {
@@ -885,7 +881,7 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
   .wwd-cta { margin-top: 3.5rem; }
   .wwd-row, .wwd-row:nth-child(n) { margin-left: 0; grid-template-columns: 2.2rem 1fr; row-gap: .7rem; }
   .wwd-desc { grid-column: 2; }
-  .wwd-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .wwd-title { font-size: clamp(2rem, 9vw, 2.8rem); }
   .wwd-signoff { text-align: left; margin-top: 1.4rem; }
 
   /* Weddings */
