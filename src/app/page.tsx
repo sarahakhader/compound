@@ -415,7 +415,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
             <p className="wwd-desc">Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
           </li>
         </ol>
-        <p className="wwd-signoff">&mdash; compound</p>
+        <p className="wwd-signoff">&mdash; Love, Compound.</p>
 
         <Link href="/studio" className="cta-link wwd-cta">
           <span className="cta-word">Explore</span>
