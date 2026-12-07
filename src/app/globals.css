@@ -524,18 +524,14 @@ nav {
 ══════════════════════════════════════════════════════════════ */
 .wwd-section {
   background: var(--cobalt); color: var(--linen);
-  padding: 6.5rem 2.5rem 7rem;
-}
-.wwd-descriptor {
-  font-family: var(--sans); font-style: normal; font-weight: 500;
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-  color: var(--acid); opacity: 1; max-width: 46ch; margin-bottom: 1rem;
-}
-.wwd-services-line {
-  font-size: clamp(1.05rem, 2vw, 1.4rem); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--acid); opacity: 1; font-weight: 700; margin-bottom: 2.4rem;
+  padding: 6.5rem 2.5rem 0;
 }
 .wwd-cta { margin-bottom: 6rem; }
+.wwd-world {
+  margin: 0 -2.5rem;
+  padding: 7rem 2.5rem 7rem;
+  background: #0a1fd6 url('/wwd-blue-lamp.jpg') right center / cover no-repeat;
+}
 .wwd-headline {
   font-family: var(--sans); font-weight: 900;
   font-size: clamp(2.2rem, 5.2vw, 4.6rem);
@@ -818,7 +814,8 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
   .pillars { grid-template-columns: 1fr; gap: 2.5rem; }
 
   /* What We Do */
-  .wwd-section { padding: 4.5rem 1.5rem 5rem; }
+  .wwd-section { padding: 4.5rem 1.5rem 0; }
+  .wwd-world { margin: 0 -1.5rem; padding: 5rem 1.5rem 5rem; background-position: 75% center; }
   .wwd-cta { margin-bottom: 4rem; }
 
   /* Weddings */

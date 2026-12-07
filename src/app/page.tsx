@@ -387,14 +387,13 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
       {/* ══ WHAT WE DO ═══════════════════════════════ */}
       <section id="what-we-do" className="wwd-section">
-        <p className="wwd-descriptor">Creative direction &amp; spatial design for brands, gatherings, and experiences.</p>
-        <p className="wwd-services-line">Weddings · Events · Pop-ups · Brand Experiences · Spatial Worlds</p>
         <Link href="/studio" className="cta-link wwd-cta">
           <span className="cta-word">Explore</span>
           <span className="cta-word">the studio</span>
           <span className="cta-arrow">↗</span>
         </Link>
 
+        <div className="wwd-world">
         <h2 className="wwd-headline">We create worlds, not just things.</h2>
         <p className="wwd-body">
           Compound is an independent creative direction and spatial design studio working across
@@ -418,6 +417,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
             <h3>Brand Worlds</h3>
             <p>Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
           </div>
+        </div>
         </div>
       </section>
 
