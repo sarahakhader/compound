@@ -621,7 +621,7 @@ nav {
   font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.4;
   color: var(--linen); max-width: 30ch; margin-bottom: 2.6rem;
 }
-/* Wedding services: a bold run-on line, alternating heavy caps and italic serif */
+/* Wedding services: bold run-on line, lime star before each item */
 .wed-list {
   list-style: none; padding: 0;
   display: flex; flex-wrap: wrap; align-items: baseline;
@@ -631,21 +631,15 @@ nav {
 }
 .wed-list li {
   display: inline-flex; align-items: baseline;
-  color: var(--linen); cursor: default;
+  margin-right: .7em;
+  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+  letter-spacing: -.035em; color: var(--linen); cursor: default;
   transition: color .3s, transform .4s cubic-bezier(0.16,1,0.3,1);
 }
-.wed-list li:nth-child(odd) {
-  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
-  letter-spacing: -.035em;
-}
-.wed-list li:nth-child(even) {
-  font-family: var(--serif); font-style: italic; font-weight: 500;
-  font-size: 1.12em; letter-spacing: -.01em; color: #FF8A3D;
-}
-.wed-list li:not(:last-child)::after {
+.wed-list li::before {
   content: '\2726'; color: var(--acid);
-  font-family: var(--sans); font-style: normal; font-weight: 400;
-  font-size: .38em; margin: 0 .7em; position: relative; top: -.55em;
+  font-weight: 400; letter-spacing: 0;
+  font-size: .38em; margin-right: .6em; position: relative; top: -.55em;
 }
 .wed-list li:hover { color: var(--acid); transform: translateY(-3px); }
 
