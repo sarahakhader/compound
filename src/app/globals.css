@@ -551,7 +551,7 @@ nav {
   font-family: var(--sans); font-weight: 900;
   font-size: clamp(2.2rem, 5.2vw, 4.6rem);
   line-height: 1.08; letter-spacing: -.02em;
-  color: var(--linen); max-width: 18ch; margin-bottom: 1.6rem;
+  color: var(--linen); max-width: 18ch; margin-bottom: 4.5rem;
 }
 .wwd-body {
   font-family: var(--sans); font-size: clamp(1rem, 1.4vw, 1.2rem);

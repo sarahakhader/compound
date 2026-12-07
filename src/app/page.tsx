@@ -157,7 +157,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     })
 
     /* What We Do */
-    gsap.from(".wwd-headline, .wwd-body", {
+    gsap.from(".wwd-headline", {
       scrollTrigger: { trigger: ".wwd-headline", start: "top 88%" },
       opacity: 0, y: 30, duration: 0.9, ease: "power3.out", stagger: 0.12,
     })
@@ -391,11 +391,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
       {/* ══ WHAT WE DO ═══════════════════════════════ */}
       <section id="what-we-do" className="wwd-section">
-        <h2 className="wwd-headline">We create worlds, not just things.</h2>
-        <p className="wwd-body">
-          Compound is an independent creative direction and spatial design studio working across
-          objects, spaces, brands, gatherings, and experiences.
-        </p>
+        <h2 className="wwd-headline">Welcome to the Compound Universe</h2>
 
         <ol className="wwd-index">
           <li className="wwd-row">
