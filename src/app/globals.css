@@ -590,7 +590,7 @@ nav {
 .wwd-row:hover .wwd-title { color: var(--acid); }
 .wwd-desc {
   font-family: var(--sans); font-size: clamp(.92rem, 1.1vw, 1.02rem);
-  line-height: 1.55; color: var(--linen); opacity: .75; max-width: 34ch;
+  line-height: 1.55; color: #C2003A; opacity: 1; font-weight: 600; max-width: 34ch;
 }
 .wwd-signoff {
   font-family: var(--font-signature), cursive;
