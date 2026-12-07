@@ -589,8 +589,9 @@ nav {
 }
 .wwd-row:hover .wwd-title { color: var(--acid); }
 .wwd-desc {
-  font-family: var(--sans); font-size: clamp(.92rem, 1.1vw, 1.02rem);
-  line-height: 1.55; color: var(--molten); opacity: 1; font-weight: 600; max-width: 34ch;
+  font-family: var(--sans); font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.5; color: #FF8A3D; opacity: 1; font-weight: 700; max-width: 34ch;
+  text-shadow: 0 1px 12px rgba(0,8,60,.55);
 }
 .wwd-signoff {
   font-family: var(--font-signature), cursive;
