@@ -391,7 +391,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
       {/* ══ WHAT WE DO ═══════════════════════════════ */}
       <section id="what-we-do" className="wwd-section">
-        <h2 className="wwd-headline">Welcome to the Compound Universe</h2>
+        <h2 className="wwd-headline">The Compound Universe</h2>
 
         <ol className="wwd-index">
           <li className="wwd-row">
