@@ -207,7 +207,11 @@ const plLogoRef = useRef<SVGSVGElement>(null)
       const parts = link.querySelectorAll(".cta-word, .cta-arrow")
       ScrollTrigger.create({
         trigger: link, start: "top 88%", once: true,
-        onEnter: () => gsap.to(parts, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power4.out", stagger: 0.1 }),
+        onEnter: () => gsap.to(parts, {
+          clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power4.out", stagger: 0.1,
+          // drop the clip once revealed so text glows aren't cut into boxes
+          onComplete: () => parts.forEach(el => ((el as HTMLElement).style.clipPath = "none")),
+        }),
       })
     })
 
@@ -383,13 +387,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
       {/* ══ WHAT WE DO ═══════════════════════════════ */}
       <section id="what-we-do" className="wwd-section">
-        <Link href="/studio" className="cta-link wwd-cta">
-          <span className="cta-word">Explore</span>
-          <span className="cta-word">the studio</span>
-          <span className="cta-arrow">↗</span>
-        </Link>
-
-        <div className="wwd-world">
         <h2 className="wwd-headline">We create worlds, not just things.</h2>
         <p className="wwd-body">
           Compound is an independent creative direction and spatial design studio working across
@@ -414,7 +411,12 @@ const plLogoRef = useRef<SVGSVGElement>(null)
             <p>Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
           </div>
         </div>
-        </div>
+
+        <Link href="/studio" className="cta-link wwd-cta">
+          <span className="cta-word">Explore</span>
+          <span className="cta-word">the studio</span>
+          <span className="cta-arrow">↗</span>
+        </Link>
       </section>
 
       {/* ══ WEDDINGS ═════════════════════════════════ */}

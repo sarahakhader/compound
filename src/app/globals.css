@@ -523,15 +523,30 @@ nav {
    WHAT WE DO
 ══════════════════════════════════════════════════════════════ */
 .wwd-section {
-  background: var(--cobalt); color: var(--linen);
-  padding: 6.5rem 2.5rem 0;
-}
-.wwd-cta { margin-bottom: 6rem; }
-.wwd-world {
-  margin: 0 -2.5rem;
-  padding: 7rem 2.5rem 7rem;
+  position: relative; isolation: isolate;
+  color: var(--linen);
+  padding: 9rem 2.5rem 9rem;
   background: #0a1fd6 url('/wwd-blue-lamp.jpg') right center / cover no-repeat;
 }
+/* soft fades into the marquee above and the weddings section below */
+.wwd-section::before,
+.wwd-section::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 7rem;
+  pointer-events: none; z-index: -1;
+}
+.wwd-section::before { top: 0;    background: linear-gradient(to bottom, var(--smoked-plum), transparent); }
+.wwd-section::after  { bottom: 0; background: linear-gradient(to top, var(--deep-jungle), transparent); }
+
+/* Explore the studio: light, glowing text that sits in the image */
+.wwd-cta {
+  margin-top: 5rem;
+  color: rgba(237,228,216,.88);
+  font-weight: 500;
+  text-shadow: 0 0 24px rgba(80,140,255,.55);
+  padding-bottom: .35em;
+  background: linear-gradient(to right, rgba(237,228,216,.5), rgba(237,228,216,0)) left bottom / 100% 1px no-repeat;
+}
+.wwd-cta:hover { color: #fff; text-shadow: 0 0 28px rgba(120,180,255,.9); }
 .wwd-headline {
   font-family: var(--sans); font-weight: 900;
   font-size: clamp(2.2rem, 5.2vw, 4.6rem);
@@ -814,9 +829,8 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
   .pillars { grid-template-columns: 1fr; gap: 2.5rem; }
 
   /* What We Do */
-  .wwd-section { padding: 4.5rem 1.5rem 0; }
-  .wwd-world { margin: 0 -1.5rem; padding: 5rem 1.5rem 5rem; background-position: 75% center; }
-  .wwd-cta { margin-bottom: 4rem; }
+  .wwd-section { padding: 6rem 1.5rem 6.5rem; background-position: 75% center; }
+  .wwd-cta { margin-top: 3.5rem; }
 
   /* Weddings */
   .wed-section { padding: 1.5rem 1.5rem 5rem; }
