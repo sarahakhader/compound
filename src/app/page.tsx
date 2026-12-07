@@ -161,9 +161,13 @@ const plLogoRef = useRef<SVGSVGElement>(null)
       scrollTrigger: { trigger: ".wwd-headline", start: "top 88%" },
       opacity: 0, y: 30, duration: 0.9, ease: "power3.out", stagger: 0.12,
     })
-    gsap.from(".wwd-disciplines .pillar", {
-      scrollTrigger: { trigger: ".wwd-disciplines", start: "top 85%" },
-      opacity: 0, y: 30, duration: 0.75, ease: "power3.out", stagger: 0.1,
+    gsap.from(".wwd-row", {
+      scrollTrigger: { trigger: ".wwd-index", start: "top 85%" },
+      opacity: 0, x: -40, duration: 0.9, ease: "power3.out", stagger: 0.12,
+    })
+    gsap.from(".wwd-signoff", {
+      scrollTrigger: { trigger: ".wwd-signoff", start: "top 92%" },
+      opacity: 0, clipPath: "inset(0 100% 0 0)", duration: 1.6, ease: "power2.inOut",
     })
 
     /* Weddings */
@@ -393,24 +397,29 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           objects, spaces, brands, gatherings, and experiences.
         </p>
 
-        <div className="pillars wwd-disciplines">
-          <div className="pillar">
-            <h3>Creative Direction</h3>
-            <p>Concept development, art direction, visual identity, mood and material direction, creative strategy.</p>
-          </div>
-          <div className="pillar">
-            <h3>Events &amp; Experiences</h3>
-            <p>Weddings, private dinners, pop-ups, brand activations, launches, installations.</p>
-          </div>
-          <div className="pillar">
-            <h3>Spatial Design</h3>
-            <p>Tablescapes, florals and materiality, signage, spatial styling, guest experience, environmental details.</p>
-          </div>
-          <div className="pillar">
-            <h3>Brand Worlds</h3>
-            <p>Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
-          </div>
-        </div>
+        <ol className="wwd-index">
+          <li className="wwd-row">
+            <span className="wwd-num">01</span>
+            <h3 className="wwd-title">Creative <em>Direction</em></h3>
+            <p className="wwd-desc">Concept development, art direction, visual identity, mood and material direction, creative strategy.</p>
+          </li>
+          <li className="wwd-row">
+            <span className="wwd-num">02</span>
+            <h3 className="wwd-title">Events <em>&amp;</em> Experiences</h3>
+            <p className="wwd-desc">Weddings, private dinners, pop-ups, brand activations, launches, installations.</p>
+          </li>
+          <li className="wwd-row">
+            <span className="wwd-num">03</span>
+            <h3 className="wwd-title">Spatial <em>Design</em></h3>
+            <p className="wwd-desc">Tablescapes, florals and materiality, signage, spatial styling, guest experience, environmental details.</p>
+          </li>
+          <li className="wwd-row">
+            <span className="wwd-num">04</span>
+            <h3 className="wwd-title">Brand <em>Worlds</em></h3>
+            <p className="wwd-desc">Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
+          </li>
+        </ol>
+        <p className="wwd-signoff">&mdash; compound</p>
 
         <Link href="/studio" className="cta-link wwd-cta">
           <span className="cta-word">Explore</span>
