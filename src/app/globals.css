@@ -621,16 +621,33 @@ nav {
   font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.4;
   color: var(--linen); max-width: 30ch; margin-bottom: 2.6rem;
 }
+/* Wedding services: a bold run-on line, alternating heavy caps and italic serif */
 .wed-list {
-  list-style: none;
-  display: grid; grid-template-columns: repeat(5, auto); gap: .6rem 2rem;
-  margin-bottom: 3rem;
+  list-style: none; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: .15em 0; max-width: 1100px;
+  margin-bottom: 3.4rem;
+  font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: 1.12;
 }
 .wed-list li {
-  font-size: .78rem; letter-spacing: .04em;
-  color: var(--linen); opacity: .55;
+  display: inline-flex; align-items: baseline;
+  color: var(--linen); cursor: default;
+  transition: color .3s, transform .4s cubic-bezier(0.16,1,0.3,1);
 }
-.wed-list li::before { content: '— '; opacity: .5; }
+.wed-list li:nth-child(odd) {
+  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+  letter-spacing: -.035em;
+}
+.wed-list li:nth-child(even) {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 1.12em; letter-spacing: -.01em; color: #FF8A3D;
+}
+.wed-list li:not(:last-child)::after {
+  content: '\2726'; color: var(--acid);
+  font-family: var(--sans); font-style: normal; font-weight: 400;
+  font-size: .38em; margin: 0 .7em; position: relative; top: -.55em;
+}
+.wed-list li:hover { color: var(--acid); transform: translateY(-3px); }
 
 /* ══════════════════════════════════════════════════════════════
    FIVE SENSES
@@ -884,7 +901,7 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
       linear-gradient(rgba(16,12,10,.62), rgba(16,12,10,.62)),
       url('/wed-leaves.jpg');
   }
-  .wed-list { grid-template-columns: repeat(2, auto); gap: .6rem 1.5rem; }
+  .wed-list { font-size: clamp(1.45rem, 7vw, 2rem); }
 
   /* Five Senses */
   .fs-section { padding: 1.5rem 1.5rem 5.5rem; }

@@ -177,7 +177,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     })
     gsap.from(".wed-list li", {
       scrollTrigger: { trigger: ".wed-list", start: "top 85%" },
-      opacity: 0, y: 14, duration: 0.6, ease: "power3.out", stagger: 0.05,
+      opacity: 0, y: 24, duration: 0.7, ease: "power3.out", stagger: 0.06, clearProps: "transform",
     })
 
     /* Five Senses */
