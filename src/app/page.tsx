@@ -436,8 +436,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           <li>Materials</li>
           <li>Florals</li>
           <li>Tablescapes</li>
-          <li>Stationery</li>
-          <li>Signage</li>
           <li>Spatial moments</li>
           <li>Lighting direction</li>
           <li>Guest experience</li>
