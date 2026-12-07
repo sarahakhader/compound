@@ -157,10 +157,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     })
 
     /* What We Do */
-    gsap.from(".wwd-descriptor, .wwd-services-line", {
-      scrollTrigger: { trigger: "#what-we-do", start: "top 85%" },
-      opacity: 0, y: 20, duration: 0.8, ease: "power3.out", stagger: 0.1,
-    })
     gsap.from(".wwd-headline, .wwd-body", {
       scrollTrigger: { trigger: ".wwd-headline", start: "top 88%" },
       opacity: 0, y: 30, duration: 0.9, ease: "power3.out", stagger: 0.12,
