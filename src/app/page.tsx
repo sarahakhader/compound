@@ -139,6 +139,22 @@ export default function Home() {
   const [submitLabel, setSubmitLabel] = useState("SUBMIT ↗")
   const [submitState, setSubmitState] = useState<"idle" | "sending" | "sent" | "error">("idle")
   const [cyberpunk, setCyberpunk] = useState(false)
+  /* "So, What is Compound?" letter: closed → opening (flap lifts) → open */
+  const [letter, setLetter] = useState<"closed" | "opening" | "open">("closed")
+  const openLetter = () => {
+    if (letter !== "closed") return
+    setLetter("opening")
+    setTimeout(() => setLetter("open"), 750)
+  }
+  const foldLetter = () => {
+    setLetter("closed")
+    document.getElementById("about")?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+  // the section changes height when the letter opens/closes, so re-measure scroll animations below it
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 900)
+    return () => clearTimeout(t)
+  }, [letter])
 
   useEffect(() => {
     const check = () => setCyberpunk(document.documentElement.classList.contains("cyberpunk-mode"))
@@ -188,7 +204,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
       })
 
       /* Big headlines: words rise out of a mask, then drift with a gentle parallax */
-      document.querySelectorAll<HTMLElement>(".at-welcome, .wwd-headline, .fs-headline, .fcta-headline, .wed-body").forEach(el => {
+      document.querySelectorAll<HTMLElement>(".wwd-headline, .fs-headline, .fcta-headline, .wed-body").forEach(el => {
         const words = splitWords(el)
         gsap.from(words, {
           yPercent: 115, rotate: 4, duration: 1.1, ease: "power4.out", stagger: 0.06,
@@ -208,10 +224,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
         })
       })
     }
-    gsap.from(".at-lead, .at-intro-rest, .at-pullquote, .at-definitions, .at-ph-label, .at-ph-line, .at-body, .at-closing p", {
-      scrollTrigger: { trigger: "#manifesto", start: "top 85%", end: "bottom 15%", scrub: 0.5 },
-      opacity: 0, y: 40, stagger: { each: 0.1 }, ease: "power2.out",
-    })
 
     /* What We Do */
     gsap.from(".wwd-row", {
@@ -454,7 +466,37 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           <span className="about-label"><CyclingHello /></span>
           <span className="about-est">Est. 2026</span>
         </div>
-        <div className="about-body-text" id="manifesto">
+        <AnimatePresence mode="wait">
+          {letter !== "open" ? (
+            <motion.div
+              key="envelope"
+              className="letter-wrap"
+              exit={{ opacity: 0, y: 40, scale: 0.94 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <button
+                type="button"
+                className={`letter-env${letter === "opening" ? " is-opening" : ""}`}
+                onClick={openLetter}
+                aria-label="Open the letter: So, What is Compound?"
+              >
+                <span className="letter-paper" aria-hidden />
+                <span className="letter-pocket" aria-hidden />
+                <span className="letter-flap" aria-hidden />
+                <span className="letter-seal" aria-hidden>C</span>
+                <span className="letter-title">So, What is <em>Compound?</em></span>
+                <span className="letter-hint">Click to open the letter</span>
+              </button>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="letter"
+              className="about-body-text letter-open"
+              id="manifesto"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
 
           {/* Stanza 0 — welcome headline */}
           <h2 className="at-welcome">Welcome to <em>Compound.</em></h2>
@@ -510,7 +552,13 @@ const plLogoRef = useRef<SVGSVGElement>(null)
             <p className="at-close-b">A future remembered through design.</p>
           </div>
 
-        </div>
+
+              <button type="button" className="letter-fold" onClick={foldLetter}>
+                Fold the letter <span aria-hidden>↑</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div className="colour-blocks" id="swatches">
           {[
             { name: "Molten",      hex: "#CC4A12", pantone: "7526 C" },
