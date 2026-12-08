@@ -333,15 +333,8 @@ nav {
 
 /* ABOUT */
 #about {
-  color: var(--linen);
+  background: var(--molten); color: var(--smoked-plum);
   padding: 7rem 2.5rem 6rem; position: relative; overflow: hidden;
-  background:
-    linear-gradient(rgba(18,6,20,.38), rgba(18,6,20,.38)),
-    #1a0718 url('/about-aurora.jpg') center / cover no-repeat;
-}
-/* desktop: image holds still while the content scrolls over it */
-@media (hover: hover) and (min-width: 900px) {
-  #about { background-attachment: scroll, fixed; }
 }
 .about-body-text { margin-bottom: 5rem; position: relative; z-index: 1; }
 
@@ -2157,26 +2150,3 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
   .letter-open > * { animation: none; }
   .letter-hint { animation: none; }
 }
-
-/* About on the dark aurora photo: light text, warm italic accents */
-#about .about-label,
-#about .at-welcome,
-#about .at-lead,
-#about .at-intro-rest,
-#about .at-def-line,
-#about .at-ph-label,
-#about .at-ph-line,
-#about .at-close-a { color: var(--linen); }
-#about .at-ph-line.at-ph-italic,
-#about .at-close-b,
-#about .at-lead { color: #FF8A3D; }
-#about .at-intro-rest { border-top-color: rgba(237,228,216,.5); }
-#about .at-rule { background: var(--linen); }
-#about .about-est { border-color: rgba(237,228,216,.7); color: var(--linen); }
-#about .at-ph-label::before { box-shadow: 0 0 0 2px rgba(237,228,216,.6); }
-#about .letter-fold { color: var(--linen); border-color: var(--linen); }
-#about .letter-fold:hover { background: var(--linen); color: var(--smoked-plum); }
-#about .at-welcome, #about .at-ph-line, #about .at-close-a, #about .at-close-b, #about .at-def-line, #about .at-lead {
-  text-shadow: 0 2px 22px rgba(10,2,12,.45);
-}
-#about .letter-env { box-shadow: 14px 14px 0 var(--deep-jungle), 0 0 0 1px rgba(237,228,216,.18), 0 30px 80px rgba(0,0,0,.45); }
