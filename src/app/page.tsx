@@ -94,6 +94,35 @@ function InteractiveLogoCircles() {
   )
 }
 
+/* Wrap each word of an element in a mask + inner span so it can rise into view.
+   Walks text nodes only, so inline markup like <em> keeps its styling. */
+function splitWords(el: HTMLElement): HTMLElement[] {
+  if (el.dataset.split === "1") return Array.from(el.querySelectorAll<HTMLElement>(".sw-inner"))
+  el.dataset.split = "1"
+  const inners: HTMLElement[] = []
+  const walk = (node: Node) => {
+    Array.from(node.childNodes).forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const parts = (child.textContent ?? "").split(/(\s+)/)
+        const frag = document.createDocumentFragment()
+        parts.forEach(part => {
+          if (!part) return
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return }
+          const mask = document.createElement("span"); mask.className = "sw-mask"
+          const inner = document.createElement("span"); inner.className = "sw-inner"
+          inner.textContent = part
+          mask.appendChild(inner); frag.appendChild(mask); inners.push(inner)
+        })
+        child.replaceWith(frag)
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        walk(child)
+      }
+    })
+  }
+  walk(el)
+  return inners
+}
+
 const LogoCircles = () => (
   <>
     <circle cx="100" cy="100" r="92"  fill="#3A1A08"/>
@@ -149,16 +178,42 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
   /* ── Scroll Animations ───────────────────────── */
   useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    if (!reduceMotion) {
+      /* Scroll progress bar */
+      gsap.to("#scroll-progress", {
+        scaleX: 1, ease: "none",
+        scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
+      })
+
+      /* Big headlines: words rise out of a mask, then drift with a gentle parallax */
+      document.querySelectorAll<HTMLElement>(".at-welcome, .wwd-headline, .fs-headline, .fcta-headline, .wed-body").forEach(el => {
+        const words = splitWords(el)
+        gsap.from(words, {
+          yPercent: 115, rotate: 4, duration: 1.1, ease: "power4.out", stagger: 0.06,
+          scrollTrigger: { trigger: el, start: "top 88%" },
+        })
+        gsap.fromTo(el, { y: 50 }, {
+          y: -50, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 },
+        })
+      })
+
+      /* Service rows and sense columns drift at slightly different speeds */
+      document.querySelectorAll<HTMLElement>(".wwd-row, .fs-item").forEach((el, i) => {
+        gsap.fromTo(el, { y: 30 + (i % 3) * 12 }, {
+          y: -(30 + (i % 3) * 12), ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.2 },
+        })
+      })
+    }
     gsap.from(".at-intro, .at-pullquote, .at-definitions, .at-philosophy, .at-body, .at-closing p", {
       scrollTrigger: { trigger: "#manifesto", start: "top 85%", end: "bottom 15%", scrub: 0.5 },
       opacity: 0, y: 40, stagger: { each: 0.1 }, ease: "power2.out",
     })
 
     /* What We Do */
-    gsap.from(".wwd-headline", {
-      scrollTrigger: { trigger: ".wwd-headline", start: "top 88%" },
-      opacity: 0, y: 30, duration: 0.9, ease: "power3.out", stagger: 0.12,
-    })
     gsap.from(".wwd-row", {
       scrollTrigger: { trigger: ".wwd-index", start: "top 85%" },
       opacity: 0, x: -40, duration: 0.9, ease: "power3.out", stagger: 0.12,
@@ -169,7 +224,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     })
 
     /* Weddings */
-    gsap.from(".wed-eyebrow, .wed-body", {
+    gsap.from(".wed-eyebrow", {
       scrollTrigger: { trigger: "#weddings", start: "top 82%" },
       opacity: 0, y: 24, duration: 0.85, ease: "power3.out", stagger: 0.1,
     })
@@ -179,17 +234,17 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     })
 
     /* Five Senses */
-    gsap.from(".fs-headline, .fs-intro", {
+    gsap.from(".fs-intro", {
       scrollTrigger: { trigger: "#five-senses", start: "top 82%" },
       opacity: 0, y: 24, duration: 0.85, ease: "power3.out", stagger: 0.1,
     })
     gsap.from(".fs-item", {
       scrollTrigger: { trigger: ".fs-grid", start: "top 85%" },
-      opacity: 0, y: 24, duration: 0.7, ease: "power3.out", stagger: 0.08,
+      opacity: 0, duration: 0.9, ease: "power2.out", stagger: 0.1,
     })
 
     /* Final CTA */
-    gsap.from(".fcta-headline, .fcta-sub", {
+    gsap.from(".fcta-sub", {
       scrollTrigger: { trigger: "#final-cta", start: "top 85%" },
       opacity: 0, y: 24, duration: 0.85, ease: "power3.out", stagger: 0.1,
     })
@@ -301,6 +356,8 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           <LogoCircles />
         </svg>
       </div>
+
+      <div id="scroll-progress" aria-hidden />
 
       {/* ══ HERO ══════════════════════════════════ */}
       <section id="hero">
