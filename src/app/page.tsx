@@ -377,77 +377,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
         </div>
       </div>
 
-      {/* ══ WHAT WE DO ═══════════════════════════════ */}
-      <section id="what-we-do" className="wwd-section">
-        <h2 className="wwd-headline">The Compound Universe</h2>
-
-        <ol className="wwd-index">
-          <li className="wwd-row">
-            <span className="wwd-num">01</span>
-            <h3 className="wwd-title">Creative Direction</h3>
-            <p className="wwd-desc">Concept development, art direction, visual identity, mood and material direction, creative strategy.</p>
-          </li>
-          <li className="wwd-row">
-            <span className="wwd-num">02</span>
-            <h3 className="wwd-title">Events &amp; Experiences</h3>
-            <p className="wwd-desc">Weddings, private dinners, pop-ups, brand activations, launches, installations.</p>
-          </li>
-          <li className="wwd-row">
-            <span className="wwd-num">03</span>
-            <h3 className="wwd-title">Spatial Design</h3>
-            <p className="wwd-desc">Tablescapes, florals and materiality, signage, spatial styling, guest experience, environmental details.</p>
-          </li>
-          <li className="wwd-row">
-            <span className="wwd-num">04</span>
-            <h3 className="wwd-title">Brand Worlds</h3>
-            <p className="wwd-desc">Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
-          </li>
-        </ol>
-        <p className="wwd-signoff">&mdash; Love, Compound.</p>
-
-        <Link href="/studio" className="cta-link wwd-cta">
-          <span className="cta-word">Explore</span>
-          <span className="cta-word">the studio</span>
-          <span className="cta-arrow">↗</span>
-        </Link>
-      </section>
-
-      {/* ══ WEDDINGS ═════════════════════════════════ */}
-      <section id="weddings" className="wed-section">
-        <p className="wed-eyebrow">Wedding Creative Direction</p>
-        <p className="wed-body">
-          We design the world around the occasion, from the first visual idea to the smallest material detail.
-        </p>
-        <ul className="wed-list">
-          <li>Concept</li>
-          <li>Colour</li>
-          <li>Materials</li>
-          <li>Florals</li>
-          <li>Tablescapes</li>
-          <li>Spatial moments</li>
-          <li>Lighting direction</li>
-          <li>Guest experience</li>
-        </ul>
-        <Link href="/services/weddings" className="cta-link wed-cta">
-          <span className="cta-word">Design your</span>
-          <span className="cta-word">wedding</span>
-          <span className="cta-arrow">↗</span>
-        </Link>
-      </section>
-
-      {/* ══ FIVE SENSES ══════════════════════════════ */}
-      <section id="five-senses" className="fs-section">
-        <h2 className="fs-headline">Designing the <em>five senses.</em></h2>
-        <p className="fs-intro">Compound doesn&apos;t only design how something looks.</p>
-        <div className="fs-grid">
-          <div className="fs-item"><span className="fs-word">Sight</span><span className="fs-desc">Colour, form, composition.</span></div>
-          <div className="fs-item"><span className="fs-word">Touch</span><span className="fs-desc">Material, texture, tactility.</span></div>
-          <div className="fs-item"><span className="fs-word">Sound</span><span className="fs-desc">Music, acoustics, atmosphere.</span></div>
-          <div className="fs-item"><span className="fs-word">Scent</span><span className="fs-desc">Floral, environmental, sensory memory.</span></div>
-          <div className="fs-item"><span className="fs-word">Taste</span><span className="fs-desc">Food, drink, presentation.</span></div>
-        </div>
-      </section>
-
       {/* ══ ABOUT ══════════════════════════════════ */}
       <section id="about">
 
@@ -531,6 +460,77 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           ].map((s, i) => (
             <div key={s.name} className="cb-block" style={{ background: s.hex }} />
           ))}
+        </div>
+      </section>
+
+      {/* ══ WHAT WE DO ═══════════════════════════════ */}
+      <section id="what-we-do" className="wwd-section">
+        <h2 className="wwd-headline">The Compound Universe</h2>
+
+        <ol className="wwd-index">
+          <li className="wwd-row">
+            <span className="wwd-num">01</span>
+            <h3 className="wwd-title">Creative Direction</h3>
+            <p className="wwd-desc">Concept development, art direction, visual identity, mood and material direction, creative strategy.</p>
+          </li>
+          <li className="wwd-row">
+            <span className="wwd-num">02</span>
+            <h3 className="wwd-title">Events &amp; Experiences</h3>
+            <p className="wwd-desc">Weddings, private dinners, pop-ups, brand activations, launches, installations.</p>
+          </li>
+          <li className="wwd-row">
+            <span className="wwd-num">03</span>
+            <h3 className="wwd-title">Spatial Design</h3>
+            <p className="wwd-desc">Tablescapes, florals and materiality, signage, spatial styling, guest experience, environmental details.</p>
+          </li>
+          <li className="wwd-row">
+            <span className="wwd-num">04</span>
+            <h3 className="wwd-title">Brand Worlds</h3>
+            <p className="wwd-desc">Small business launches, retail environments, product launches, campaign concepts, content direction.</p>
+          </li>
+        </ol>
+        <p className="wwd-signoff">&mdash; Love, Compound.</p>
+
+        <Link href="/studio" className="cta-link wwd-cta">
+          <span className="cta-word">Explore</span>
+          <span className="cta-word">the studio</span>
+          <span className="cta-arrow">↗</span>
+        </Link>
+      </section>
+
+      {/* ══ WEDDINGS ═════════════════════════════════ */}
+      <section id="weddings" className="wed-section">
+        <p className="wed-eyebrow">Wedding Creative Direction</p>
+        <p className="wed-body">
+          We design the world around the occasion, from the first visual idea to the smallest material detail.
+        </p>
+        <ul className="wed-list">
+          <li>Concept</li>
+          <li>Colour</li>
+          <li>Materials</li>
+          <li>Florals</li>
+          <li>Tablescapes</li>
+          <li>Spatial moments</li>
+          <li>Lighting direction</li>
+          <li>Guest experience</li>
+        </ul>
+        <Link href="/services/weddings" className="cta-link wed-cta">
+          <span className="cta-word">Design your</span>
+          <span className="cta-word">wedding</span>
+          <span className="cta-arrow">↗</span>
+        </Link>
+      </section>
+
+      {/* ══ FIVE SENSES ══════════════════════════════ */}
+      <section id="five-senses" className="fs-section">
+        <h2 className="fs-headline">Designing the <em>five senses.</em></h2>
+        <p className="fs-intro">Compound doesn&apos;t only design how something looks.</p>
+        <div className="fs-grid">
+          <div className="fs-item"><span className="fs-word">Sight</span><span className="fs-desc">Colour, form, composition.</span></div>
+          <div className="fs-item"><span className="fs-word">Touch</span><span className="fs-desc">Material, texture, tactility.</span></div>
+          <div className="fs-item"><span className="fs-word">Sound</span><span className="fs-desc">Music, acoustics, atmosphere.</span></div>
+          <div className="fs-item"><span className="fs-word">Scent</span><span className="fs-desc">Floral, environmental, sensory memory.</span></div>
+          <div className="fs-item"><span className="fs-word">Taste</span><span className="fs-desc">Food, drink, presentation.</span></div>
         </div>
       </section>
 

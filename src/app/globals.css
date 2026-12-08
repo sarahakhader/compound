@@ -534,7 +534,7 @@ nav {
   content: ""; position: absolute; left: 0; right: 0; height: 7rem;
   pointer-events: none; z-index: -1;
 }
-.wwd-section::before { top: 0;    background: linear-gradient(to bottom, var(--smoked-plum), transparent); }
+.wwd-section::before { top: 0;    background: linear-gradient(to bottom, var(--molten), transparent); }
 .wwd-section::after  { bottom: 0; background: linear-gradient(to top, #16110e, transparent); }
 
 /* Explore the studio: light, glowing text that sits in the image */
