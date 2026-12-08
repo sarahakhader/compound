@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Space_Grotesk, Geist, Mrs_Saint_Delafield, Dancing_Script } from "next/font/google";
+import { Cormorant_Garamond, Space_Grotesk, Geist, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Cursor } from "@/components/cursor";
@@ -18,12 +18,6 @@ const signature = Mrs_Saint_Delafield({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-signature",
-});
-
-const cursiveBold = Dancing_Script({
-  subsets: ["latin"],
-  weight: ["700"],
-  variable: "--font-cursive-bold",
 });
 
 const spaceGrotesk = Space_Grotesk({
@@ -91,7 +85,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body className={`${cormorant.variable} ${spaceGrotesk.variable} ${signature.variable} ${cursiveBold.variable}`}>
+      <body className={`${cormorant.variable} ${spaceGrotesk.variable} ${signature.variable}`}>
         <Cursor />
         <SiteNav />
         {children}
