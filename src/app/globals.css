@@ -1985,11 +1985,11 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
 .letter-env.is-opening .letter-seal { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
 .letter-title {
   position: absolute; left: 0; right: 0; bottom: 15%; z-index: 4;
-  font-family: var(--serif); font-style: italic; font-weight: 500;
-  font-size: clamp(1.7rem, 4.2vw, 3.3rem); letter-spacing: -.01em; line-height: 1;
+  font-family: var(--sans); font-style: normal; font-weight: 900;
+  font-size: clamp(1.5rem, 3.6vw, 2.9rem); letter-spacing: -.02em; line-height: 1.08;
   transition: opacity .3s;
 }
-.letter-title em { font-style: italic; color: var(--acid); }
+.letter-title em { font-style: normal; color: var(--acid); }
 .letter-seal-cloud { width: 62%; height: auto; display: block; color: #fff; filter: drop-shadow(0 1px 0 rgba(61,38,69,.45)); }
 .letter-hint {
   position: absolute; left: 0; right: 0; bottom: 6%; z-index: 4;
