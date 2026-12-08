@@ -343,27 +343,14 @@ nav {
 @media (hover: hover) and (min-width: 900px) {
   #about { background-attachment: scroll, fixed; }
 }
-.about-logo-float {
-  position: absolute; right: -4vw; top: 50%;
-  transform: translateY(-50%);
-  width: clamp(260px, 38vw, 520px);
-  pointer-events: none; z-index: 0;
-}
-.about-logo-float svg { width: 100%; height: auto; display: block; }
 .about-body-text { margin-bottom: 5rem; position: relative; z-index: 1; }
 
-/* Welcome headline: heavy caps + huge italic serif name */
+/* Welcome headline (original style) */
 .at-welcome {
-  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(2.6rem, 6.4vw, 7rem);
-  line-height: .92; letter-spacing: -.04em;
-  color: var(--smoked-plum); margin-bottom: 3.5rem;
-}
-.at-welcome em {
-  display: block;
-  font-family: var(--serif); font-style: italic; font-weight: 500;
-  text-transform: none; letter-spacing: -.03em;
-  font-size: 1.55em; line-height: .95; color: var(--linen);
+  font-family: var(--sans); font-weight: 900;
+  font-size: clamp(3rem, 8vw, 9rem);
+  line-height: 1.0; letter-spacing: -.03em;
+  color: var(--smoked-plum); margin-bottom: 2.5rem;
 }
 
 /* Intro: italic lead + bold body */
@@ -904,7 +891,6 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
 
   /* About section */
   #about { padding: 4.5rem 1.5rem 4rem; }
-  .about-logo-float { display: none; }
   .about-top { flex-direction: column; gap: .5rem; margin-bottom: 3rem; }
   .at-intro { grid-template-columns: 1fr; margin-bottom: 4rem; }
   .at-body { box-shadow: 8px 8px 0 var(--deep-jungle); margin-bottom: 4rem; }
