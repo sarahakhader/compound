@@ -503,14 +503,6 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           {/* Stanza 3 — large interactive definitions */}
           <div className="at-definitions">
             <div className="at-def-cloud">
-              <svg className="at-def-cloud-svg" viewBox="0 0 500 260" preserveAspectRatio="none" aria-hidden>
-                <rect x="6" y="130" width="488" height="126" rx="32" fill="white"/>
-                <ellipse cx="62"  cy="140" rx="62"  ry="78"  fill="white"/>
-                <ellipse cx="160" cy="122" rx="74"  ry="86"  fill="white"/>
-                <ellipse cx="268" cy="116" rx="82"  ry="86"  fill="white"/>
-                <ellipse cx="370" cy="121" rx="74"  ry="86"  fill="white"/>
-                <ellipse cx="455" cy="142" rx="60"  ry="76"  fill="white"/>
-              </svg>
               <div className="at-def-line"><HoverPopText text="Compound, as elemental composition." /></div>
               <div className="at-def-line"><HoverPopText text="Compound, as a place of gathering." /></div>
               <div className="at-def-line"><HoverPopText text="Compound, as value deepening across time." /></div>
