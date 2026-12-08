@@ -606,6 +606,7 @@ nav {
   background:
     linear-gradient(to right, rgba(16,12,10,.82) 0%, rgba(16,12,10,.55) 40%, rgba(16,12,10,.05) 75%),
     linear-gradient(to bottom, rgba(16,12,10,.6), rgba(16,12,10,0) 30%),
+    linear-gradient(to top, #16110e, rgba(22,17,14,0) 22%),
     #16110e url('/wed-leaves.jpg') center / cover no-repeat;
 }
 .wed-eyebrow {
@@ -644,9 +645,12 @@ nav {
    FIVE SENSES
 ══════════════════════════════════════════════════════════════ */
 .fs-section {
-  background: var(--smoked-plum); color: var(--linen);
-  padding: 2rem 2.5rem 7.5rem;
-  border-top: 1px solid rgba(237,228,216,.08);
+  color: var(--linen);
+  padding: 8rem 2.5rem 9rem;
+  background:
+    linear-gradient(to bottom, #16110e, rgba(22,17,14,0) 22%),
+    linear-gradient(rgba(10,6,4,.25), rgba(10,6,4,.25)),
+    #120c08 url('/fs-bokeh.jpg') center / cover no-repeat;
 }
 .fs-headline {
   font-family: var(--sans); font-weight: 900;
@@ -889,13 +893,14 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
   .wed-section {
     padding: 5rem 1.5rem 6rem; background-position: 62% center;
     background-image:
+      linear-gradient(to top, #16110e, rgba(22,17,14,0) 22%),
       linear-gradient(rgba(16,12,10,.62), rgba(16,12,10,.62)),
       url('/wed-leaves.jpg');
   }
   .wed-list { font-size: clamp(1.1rem, 5.2vw, 1.4rem); }
 
   /* Five Senses */
-  .fs-section { padding: 1.5rem 1.5rem 5.5rem; }
+  .fs-section { padding: 5rem 1.5rem 6rem; }
   .fs-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
 
   /* Selected Work */
