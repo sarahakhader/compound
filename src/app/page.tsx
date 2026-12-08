@@ -437,7 +437,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
       {/* ══ FIVE SENSES ══════════════════════════════ */}
       <section id="five-senses" className="fs-section">
-        <h2 className="fs-headline">Designing the five senses.</h2>
+        <h2 className="fs-headline">Designing the <em>five senses.</em></h2>
         <p className="fs-intro">Compound doesn&apos;t only design how something looks.</p>
         <div className="fs-grid">
           <div className="fs-item"><span className="fs-word">Sight</span><span className="fs-desc">Colour, form, composition.</span></div>
