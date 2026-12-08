@@ -208,7 +208,7 @@ const plLogoRef = useRef<SVGSVGElement>(null)
         })
       })
     }
-    gsap.from(".at-intro, .at-pullquote, .at-definitions, .at-philosophy, .at-body, .at-closing p", {
+    gsap.from(".at-lead, .at-intro-rest, .at-pullquote, .at-definitions, .at-ph-label, .at-ph-line, .at-body, .at-closing p", {
       scrollTrigger: { trigger: "#manifesto", start: "top 85%", end: "bottom 15%", scrub: 0.5 },
       opacity: 0, y: 40, stagger: { each: 0.1 }, ease: "power2.out",
     })
@@ -457,12 +457,15 @@ const plLogoRef = useRef<SVGSVGElement>(null)
         <div className="about-body-text" id="manifesto">
 
           {/* Stanza 0 — welcome headline */}
-          <h2 className="at-welcome">Welcome to Compound.</h2>
+          <h2 className="at-welcome">Welcome to <em>Compound.</em></h2>
 
           {/* Stanza 1 — wide intro */}
-          <p className="at-intro">
-            A living archive of objects, materials, and ideas. A world composed by design, grounded in the memory of the Earth. Each piece that enters Compound takes its place within a larger narrative: a continuing record of form, texture, and material culture.
-          </p>
+          <div className="at-intro">
+            <p className="at-lead">A living archive of objects, materials, and ideas.</p>
+            <p className="at-intro-rest">
+              A world composed by design, grounded in the memory of the Earth. Each piece that enters Compound takes its place within a larger narrative: a continuing record of form, texture, and material culture.
+            </p>
+          </div>
 
           {/* Stanza 2 — centred pull quote */}
           <div className="at-pullquote">
@@ -489,9 +492,12 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           </div>
 
           {/* Stanza 4 — uppercase spaced philosophy */}
-          <p className="at-philosophy" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 600, letterSpacing: '-0.02em', textTransform: 'none', lineHeight: 1.2 }}>
-            From these meanings, a philosophy: beauty is layered. Interconnected. Made to endure.
-          </p>
+          <div className="at-philosophy">
+            <p className="at-ph-label">From these meanings, a philosophy:</p>
+            <p className="at-ph-line">Beauty is layered.</p>
+            <p className="at-ph-line at-ph-italic">Interconnected.</p>
+            <p className="at-ph-line">Made to endure.</p>
+          </div>
 
           {/* Stanza 5 — body */}
           <p className="at-body">
@@ -500,8 +506,8 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
           {/* Stanza 6 — large closing lines */}
           <div className="at-closing">
-            <p>A landscape of material memory.</p>
-            <p>A future remembered through design.</p>
+            <p className="at-close-a">A landscape of material memory.</p>
+            <p className="at-close-b">A future remembered through design.</p>
           </div>
 
         </div>

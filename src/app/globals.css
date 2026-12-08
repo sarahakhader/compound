@@ -345,123 +345,127 @@ nav {
 .about-logo-float svg { width: 100%; height: auto; display: block; }
 .about-body-text { margin-bottom: 5rem; position: relative; z-index: 1; }
 
-/* Welcome headline */
+/* Welcome headline: heavy caps + huge italic serif name */
 .at-welcome {
-  font-family: var(--sans); font-weight: 900;
-  font-size: clamp(3rem, 8vw, 9rem);
-  line-height: 1.0; letter-spacing: -.03em;
-  color: var(--smoked-plum); margin-bottom: 2.5rem;
+  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(2.6rem, 6.4vw, 7rem);
+  line-height: .92; letter-spacing: -.04em;
+  color: var(--smoked-plum); margin-bottom: 3.5rem;
+}
+.at-welcome em {
+  display: block;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  text-transform: none; letter-spacing: -.03em;
+  font-size: 1.55em; line-height: .95; color: var(--linen);
 }
 
-/* Stanza 1 — wide intro body */
+/* Intro: italic lead + bold body */
 .at-intro {
-  font-family: var(--sans); font-weight: 400;
-  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
-  line-height: 1.75; color: var(--smoked-plum);
-  max-width: 72ch; margin-bottom: 4rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem; align-items: start; margin-bottom: 6rem;
+}
+.at-lead {
+  font-family: var(--serif); font-style: italic; font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.05;
+  letter-spacing: -.02em; color: var(--smoked-plum);
+}
+.at-intro-rest {
+  font-family: var(--sans); font-weight: 600;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.6;
+  color: var(--smoked-plum); padding-top: .6rem;
+  border-top: 2px solid var(--smoked-plum);
 }
 
-/* Stanza 2 — centred pull quote */
+/* Pull quote */
 .at-pullquote {
   font-family: var(--sans); font-size: clamp(1.6rem, 3.2vw, 3rem);
-  font-weight: 700; line-height: 1.2; color: var(--smoked-plum);
+  font-weight: 900; letter-spacing: -.03em; line-height: 1.1; color: var(--smoked-plum);
   text-align: center; margin-bottom: 5rem;
   display: flex; align-items: center; gap: 2rem;
 }
 .at-rule {
-  flex: 1; height: 1px; background: var(--smoked-plum); opacity: .25; display: block;
+  flex: 1; height: 2px; background: var(--smoked-plum); opacity: .35; display: block;
 }
-
-/* White cloud highlight behind the pull quote */
 .at-pq-cloud {
-  position: relative;
-  display: inline-block;
+  position: relative; display: inline-block;
   padding: 1.3rem 2.6rem 1.5rem;
-  background: white;
-  border-radius: 9999px;
-  color: var(--smoked-plum);
+  background: white; border-radius: 9999px; color: var(--smoked-plum);
 }
-/* Left cloud bump */
 .at-pq-cloud::before {
-  content: '';
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  width: 44%;
-  height: 58px;
-  top: -30px;
-  left: 10%;
+  content: ''; position: absolute; background: white; border-radius: 50%;
+  width: 44%; height: 58px; top: -30px; left: 10%;
 }
-/* Right cloud bump */
 .at-pq-cloud::after {
-  content: '';
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  width: 34%;
-  height: 46px;
-  top: -22px;
-  right: 12%;
+  content: ''; position: absolute; background: white; border-radius: 50%;
+  width: 34%; height: 46px; top: -22px; right: 12%;
 }
 
-/* Stanza 3 — large interactive definitions */
-.at-definitions {
-  margin-bottom: 4rem;
-  border-left: 2px solid var(--smoked-plum);
-  padding-left: 2.5rem; opacity: .9;
-}
+/* Definitions cloud */
+.at-definitions { margin-bottom: 6rem; }
 .at-def-cloud {
-  display: block;
-  width: fit-content;
-  position: relative;
-  padding: 4rem 2.4rem 1.8rem 1.8rem;
-  z-index: 1;
-  text-align: center;
+  display: block; width: fit-content; position: relative;
+  padding: 4rem 2.4rem 1.8rem 1.8rem; z-index: 1; text-align: center;
 }
 .at-def-cloud-svg {
-  position: absolute;
-  top: -16px;
-  left: -12px;
-  width: calc(100% + 24px);
-  height: calc(100% + 24px);
-  z-index: -1;
-  pointer-events: none;
-  overflow: visible;
+  position: absolute; top: -16px; left: -12px;
+  width: calc(100% + 24px); height: calc(100% + 24px);
+  z-index: -1; pointer-events: none; overflow: visible;
 }
 .at-def-line {
-  font-family: var(--serif); font-weight: 600;
+  font-family: var(--serif); font-style: italic; font-weight: 600;
   font-size: clamp(1.3rem, 3vw, 3rem);
-  line-height: 1.35; color: var(--smoked-plum); letter-spacing: -.01em;
+  line-height: 1.3; color: var(--smoked-plum); letter-spacing: -.01em;
   display: block;
 }
 
-/* Stanza 4 — uppercase spaced philosophy */
-.at-philosophy {
-  font-family: var(--font-cormorant) !important; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 600;
-  letter-spacing: -.02em; text-transform: none;
-  color: var(--smoked-plum);
-  line-height: 1.2; margin-bottom: 4rem; max-width: 52ch;
+/* Philosophy: small label, then stacked big lines */
+.at-philosophy { margin-bottom: 6rem; }
+.at-ph-label {
+  font-family: var(--sans); font-size: .78rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--smoked-plum); margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+.at-ph-label::before {
+  content: ''; width: .7rem; height: .7rem; border-radius: 50%;
+  background: var(--acid); box-shadow: 0 0 0 2px var(--smoked-plum);
+}
+.at-ph-line {
+  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(2.4rem, 6.2vw, 6.4rem); line-height: .95;
+  letter-spacing: -.04em; color: var(--smoked-plum);
+}
+.at-ph-line.at-ph-italic {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  text-transform: none; letter-spacing: -.02em; font-size: clamp(2.8rem, 7vw, 7.2rem);
+  color: var(--linen); padding-left: 8%;
 }
 
-/* Stanza 5 — body */
+/* Body: plum card for contrast */
 .at-body {
-  font-family: var(--sans); font-weight: 400;
-  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
-  line-height: 1.75; color: var(--smoked-plum);
-  padding-left: 4rem; border-left: 1px solid rgba(61,38,69,.2);
-  margin-bottom: 5rem;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2.3rem); line-height: 1.3;
+  color: var(--linen); background: var(--smoked-plum);
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.6rem, 4vw, 4rem);
+  border-radius: 6px; max-width: 980px; margin: 0 0 6rem auto;
+  box-shadow: 12px 12px 0 var(--deep-jungle);
 }
 
-/* Stanza 6 — large display closing */
-.at-closing {
-  font-family: var(--serif); font-weight: 600;
-  font-size: clamp(2rem, 5vw, 5rem); line-height: 1.1;
-  color: var(--smoked-plum); letter-spacing: -.02em;
+/* Closing lines */
+.at-closing { letter-spacing: -.02em; }
+.at-closing p { margin-bottom: .1em; }
+.at-close-a {
+  font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(2rem, 5vw, 5.2rem); line-height: .95; letter-spacing: -.04em;
+  color: var(--smoked-plum);
 }
-.at-closing p { margin-bottom: .15em; }
+.at-close-b {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 6.2rem); line-height: 1; color: var(--linen);
+}
 .about-top { display: flex; justify-content: space-between; margin-bottom: 5rem; position: relative; z-index: 1; }
-.about-label { font-size: clamp(2.2rem, 5vw, 4.5rem); letter-spacing: .04em; font-weight: 800; opacity: .85; }
-.about-est   { font-size: .62rem; letter-spacing: .18em; opacity: .35; }
+.about-label { font-size: clamp(2.2rem, 5vw, 4.5rem); letter-spacing: .02em; font-weight: 900; }
+.about-est   { align-self: flex-start; font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; padding: .45rem .9rem; border: 2px solid var(--smoked-plum); border-radius: 999px; }
 .manifesto-text {
   font-family: var(--serif);
   font-size: clamp(2.5rem, 5.9vw, 7.4rem);
@@ -491,7 +495,8 @@ nav {
 .pillar::before { content:''; position:absolute; top:0; left:0; width:22px; height:1px; background:var(--smoked-plum); opacity:.3; }
 .pillar h3 { font-size:.62rem; letter-spacing:.24em; text-transform:uppercase; opacity:.45; margin-bottom:.65rem; font-weight:500; }
 .pillar p  { font-family:var(--sans); font-size:1.02rem; line-height:1.6; font-style:normal; font-weight:500; opacity:.75; }
-.colour-blocks { display:flex; height:clamp(120px,18vw,200px); margin-top:5rem; border-radius:4px; overflow:hidden; gap:2px; }
+.colour-blocks { display:flex; height:clamp(120px,18vw,200px); margin-top:5rem; border-radius:6px; overflow:hidden; gap:6px; }
+.cb-block { box-shadow: inset 0 0 0 2px rgba(61,38,69,.35); border-radius: 4px; }
 .cb-block {
   flex:1; display:flex; flex-direction:column; justify-content:flex-end;
   padding:.75rem .9rem; transform-origin:bottom;
@@ -894,8 +899,10 @@ footer { background:var(--deep-jungle); border-top:1px solid rgba(237,228,216,.0
   #about { padding: 4.5rem 1.5rem 4rem; }
   .about-logo-float { display: none; }
   .about-top { flex-direction: column; gap: .5rem; margin-bottom: 3rem; }
-  .at-body { padding-left: 1.5rem; }
-  .at-definitions { padding-left: 1.5rem; }
+  .at-intro { grid-template-columns: 1fr; margin-bottom: 4rem; }
+  .at-body { box-shadow: 8px 8px 0 var(--deep-jungle); margin-bottom: 4rem; }
+  .at-ph-line.at-ph-italic { padding-left: 0; }
+  .at-pullquote { gap: .8rem; }
   .colour-blocks { height: 72px; }
   .cb-name, .cb-pantone { display: none; }
 
