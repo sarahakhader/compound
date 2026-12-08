@@ -73,6 +73,8 @@ export async function POST(req: NextRequest) {
   const email     = sanitise(raw.email,     254)
   const company   = sanitise(raw.company,   120)
   const message   = sanitise(raw.message,   2000)
+  const budget    = sanitise(raw.budget,    60)
+  const timeline  = sanitise(raw.timeline,  60)
 
   if (!firstName || !lastName) {
     return NextResponse.json({ error: "First and last name are required." }, { status: 400 })
@@ -97,6 +99,8 @@ export async function POST(req: NextRequest) {
       `Name:    ${firstName} ${lastName}`,
       company ? `Company: ${company}` : null,
       `Email:   ${email}`,
+      budget   ? `Budget:  ${budget}`   : null,
+      timeline ? `Timeline: ${timeline}` : null,
       message  ? `\nMessage:\n${message}` : "",
     ].filter(Boolean).join("\n")
 
@@ -127,7 +131,7 @@ export async function POST(req: NextRequest) {
   } else {
     /* Dev / no email service: log locally so submissions aren't silently lost */
     console.log("[contact] New inquiry (configure RESEND_API_KEY to deliver):", {
-      firstName, lastName, company, email,
+      firstName, lastName, company, email, budget, timeline,
       message: message.slice(0, 120) + (message.length > 120 ? "…" : ""),
     })
   }

@@ -30,7 +30,7 @@ const COLOURWAYS = [
 
 const subParagraphs = [
   "The architecture of warmth, weight, and atmosphere.",
-  "The Compound blanket is woven from 100% cotton and composed through colour, texture, and form. Extremely soft to the touch yet quietly structured, it is designed to comfort the body while altering the atmosphere of a room.",
+  "The Compound blanket is composed through colour, texture, and form. Extremely soft to the touch yet quietly structured, it is designed to comfort the body while altering the atmosphere of a room.",
   "Its tasselled edge adds movement, contrast, and a sense of ritual. Draped across a bed, folded over a sofa, or placed within a quiet interior, it exists as both functional comfort and sensory object. Made not only to cover the skin, but to boldly transform the feeling of any space it's placed in.",
   "Each colourway is drawn from the natural to the surreal: mineral blues, heated oranges, deep botanical plums, and acidic greens. A blanket made with intention, designed for softness, presence, and sensory heaven.",
 ]
@@ -56,19 +56,19 @@ type Ann = { id: string; label: string; top: string; side: "left" | "right"; pos
 const SLIDE_ANNS: Record<string, Ann[]> = {
   // Image 1 — Molten (orange) · Purple Fringe
   "1": [
-    { id: "01", label: "Double Layered Cotton", top: "20%", side: "left",  pos: "44%" },
+    { id: "01", label: "Double Layer Weave",    top: "20%", side: "left",  pos: "44%" },
     { id: "02", label: "Woven Compound Label",  top: "66%", side: "left",  pos: "59%" },
     { id: "03", label: "Contrast Tassel Edge",  top: "81%", side: "right", pos: "26%" },
   ],
   // Image 2 — Smoked Plum · Acid Fringe
   "2": [
-    { id: "01", label: "Stonewashed Cotton",    top: "20%", side: "left",  pos: "44%" },
+    { id: "01", label: "Soft Washed Finish",    top: "20%", side: "left",  pos: "44%" },
     { id: "02", label: "Compound Label",        top: "64%", side: "left",  pos: "59%" },
     { id: "03", label: "Acid Fringe Trim",      top: "79%", side: "right", pos: "26%" },
   ],
   // Image 3 — Cobalt · Terracotta Fringe
   "3": [
-    { id: "01", label: "100% Cotton Weave",     top: "18%", side: "left",  pos: "44%" },
+    { id: "01", label: "Signature Weave",       top: "18%", side: "left",  pos: "44%" },
     { id: "02", label: "Compound Label",        top: "62%", side: "left",  pos: "59%" },
     { id: "03", label: "Terracotta Fringe",     top: "77%", side: "right", pos: "26%" },
   ],
@@ -80,7 +80,7 @@ const SLIDE_ANNS: Record<string, Ann[]> = {
   ],
   // Image 5 — Molten detail
   "5": [
-    { id: "01", label: "Brushed Cotton Surface",top: "20%", side: "left",  pos: "44%" },
+    { id: "01", label: "Brushed Surface",       top: "20%", side: "left",  pos: "44%" },
     { id: "02", label: "Compound Mark",         top: "66%", side: "left",  pos: "59%" },
     { id: "03", label: "Purple Tassel Fringe",  top: "81%", side: "right", pos: "26%" },
   ],
@@ -134,7 +134,6 @@ export default function BlanketsPage() {
   const [oFirst,     setOFirst]     = useState("")
   const [oLast,      setOLast]      = useState("")
   const [oEmail,     setOEmail]     = useState("")
-  const [oAddress,   setOAddress]   = useState("")
   const [oNotes,     setONotes]     = useState("")
 
   const scheduleAdvance = useCallback(() => {
@@ -168,18 +167,13 @@ export default function BlanketsPage() {
     setOrderState("sending")
     const cw = COLOURWAYS.find(c => c.id === selColour)!
     const colourLabel = `${cw.name} · ${cw.fringe} Fringe`
-    const total = PRICE * orderQty
     const msg = [
-      `BLANKET ORDER`,
+      `BEDROCK WAITLIST`,
       ``,
       `Colourway: ${colourLabel}`,
-      `Quantity:  ${orderQty}`,
-      `Total:     CA $${total}`,
-      ``,
-      `Shipping address:`,
-      oAddress,
+      `Quantity interested in: ${orderQty}`,
       oNotes ? `\nNotes: ${oNotes}` : "",
-    ].filter(l => l !== null).join("\n")
+    ].join("\n")
 
     try {
       const res = await fetch("/api/contact", {
@@ -189,7 +183,7 @@ export default function BlanketsPage() {
           firstName: oFirst,
           lastName:  oLast,
           email:     oEmail,
-          company:   "BLANKET ORDER",
+          company:   "BEDROCK WAITLIST",
           message:   msg,
         }),
       })
@@ -197,7 +191,7 @@ export default function BlanketsPage() {
     } catch {
       setOrderState("error")
     }
-  }, [selColour, orderQty, oFirst, oLast, oEmail, oAddress, oNotes])
+  }, [selColour, orderQty, oFirst, oLast, oEmail, oNotes])
 
   const selectedCw = COLOURWAYS.find(c => c.id === selColour)!
 
@@ -266,9 +260,9 @@ export default function BlanketsPage() {
             {/* Textile specs */}
             <div className="bl-specs">
               {[
-                { num: "01", label: "Material",   val: "100% Cotton · 200 to 250 GSM" },
+                { num: "01", label: "Material",   val: "Final composition confirmed at launch" },
                 { num: "02", label: "Dimensions", val: "180 × 240 cm · 71″ × 94.5″" },
-                { num: "03", label: "Finish",     val: "Stonewashed · Raw Fringe" },
+                { num: "03", label: "Finish",     val: "Raw Tassel Fringe" },
               ].map((s) => (
                 <div key={s.label} className="bl-spec-item">
                   <span className="bl-spec-num">{s.num}</span>
@@ -284,9 +278,9 @@ export default function BlanketsPage() {
       {/* ── BUY SECTION ─────────────────────────────────────────────── */}
       <div className="bl-buy-section">
         <div className="bl-buy-header">
-          <p className="bl-buy-eyebrow">Available Now · CA ${PRICE}</p>
-          <h2 className="bl-buy-title">Order the Bedrock Blanket</h2>
-          <p className="bl-buy-sub">100% Cotton · 180 × 240 cm · Stonewashed · Raw Fringe<br />Select a colourway to place your order inquiry.</p>
+          <p className="bl-buy-eyebrow">Pre-launch · Waitlist Open · Expected CA ${PRICE}</p>
+          <h2 className="bl-buy-title">Join the Bedrock Waitlist</h2>
+          <p className="bl-buy-sub">180 × 240 cm · Raw Tassel Fringe<br />Choose the colourway you want and we&apos;ll email you first when the collection releases.</p>
         </div>
 
         <div className="bl-buy-cards">
@@ -295,7 +289,7 @@ export default function BlanketsPage() {
               key={c.id}
               className="bl-buy-card"
               onClick={() => openOrder(c.id)}
-              aria-label={`Order ${c.name} · ${c.fringe} Fringe`}
+              aria-label={`Join the waitlist for ${c.name} · ${c.fringe} Fringe`}
             >
               <div className="bl-buy-swatch-wrap">
                 <div className="bl-buy-swatch" style={{ background: c.hex }} />
@@ -305,7 +299,7 @@ export default function BlanketsPage() {
                 <p className="bl-buy-card-name">{c.name}</p>
                 <p className="bl-buy-card-sub">{c.fringe} Fringe</p>
               </div>
-              <span className="bl-buy-card-cta">Order →</span>
+              <span className="bl-buy-card-cta">Join waitlist →</span>
             </button>
           ))}
         </div>
@@ -359,15 +353,15 @@ export default function BlanketsPage() {
 
       {/* ── ORDER MODAL ──────────────────────────────────────────────── */}
       {orderOpen && (
-        <div className="bl-modal-overlay" onClick={closeOrder} role="dialog" aria-modal="true" aria-label="Place an order">
+        <div className="bl-modal-overlay" onClick={closeOrder} role="dialog" aria-modal="true" aria-label="Join the Bedrock waitlist">
           <div
             className="bl-modal"
             onClick={e => e.stopPropagation()}
           >
             <div className="bl-modal-head">
               <div>
-                <h3 className="bl-modal-title">Place an Order</h3>
-                <p className="bl-modal-subtitle">Bedrock Blanket · CA ${PRICE} each</p>
+                <h3 className="bl-modal-title">Join the Waitlist</h3>
+                <p className="bl-modal-subtitle">Bedrock Blanket · Pre-launch</p>
               </div>
               <button className="bl-modal-close" onClick={closeOrder} aria-label="Close">✕</button>
             </div>
@@ -375,9 +369,9 @@ export default function BlanketsPage() {
             {orderState === "sent" ? (
               <div className="bl-modal-success">
                 <div className="bl-modal-success-icon">✓</div>
-                <p className="bl-modal-success-title">Order received.</p>
+                <p className="bl-modal-success-title">You&apos;re on the list.</p>
                 <p className="bl-modal-success-body">
-                  We&apos;ll confirm your order and send payment details to <strong>{oEmail}</strong> within 24 hours.
+                  We&apos;ll email <strong>{oEmail}</strong> as soon as Bedrock is ready to release.
                 </p>
                 <button className="bl-modal-done-btn" onClick={closeOrder}>Close</button>
               </div>
@@ -434,41 +428,29 @@ export default function BlanketsPage() {
                 </div>
 
                 <div className="bl-modal-field">
-                  <label className="bl-modal-label">Quantity</label>
+                  <label className="bl-modal-label">How many are you interested in?</label>
                   <select className="bl-modal-input bl-modal-select" value={orderQty}
                     onChange={e => setOrderQty(Number(e.target.value))}>
                     {[1, 2, 3, 4, 5].map(n => (
-                      <option key={n} value={n}>{n} blanket{n > 1 ? "s" : ""} · CA ${PRICE * n}</option>
+                      <option key={n} value={n}>{n} blanket{n > 1 ? "s" : ""}</option>
                     ))}
                   </select>
                 </div>
 
                 <div className="bl-modal-field">
-                  <label className="bl-modal-label">Shipping address</label>
-                  <textarea className="bl-modal-input bl-modal-textarea" required autoComplete="street-address"
-                    placeholder="Street, City, Province/State, Postal Code, Country"
-                    value={oAddress} onChange={e => setOAddress(e.target.value)} rows={3} />
-                </div>
-
-                <div className="bl-modal-field">
                   <label className="bl-modal-label">Notes <span className="bl-modal-optional">(optional)</span></label>
                   <textarea className="bl-modal-input bl-modal-textarea"
-                    placeholder="Gift message, special instructions..."
+                    placeholder="Anything you'd like us to know..."
                     value={oNotes} onChange={e => setONotes(e.target.value)} rows={2} />
                 </div>
 
-                <div className="bl-modal-total">
-                  <span>Total</span>
-                  <span>CA ${PRICE * orderQty}</span>
-                </div>
-
                 <button type="submit" className="bl-modal-submit" disabled={orderState === "sending"}>
-                  {orderState === "sending" ? "Sending…" : "Place Order"}
+                  {orderState === "sending" ? "Sending…" : "Join the Waitlist"}
                 </button>
 
                 <p className="bl-modal-note">
-                  We&apos;ll confirm your order and send payment details within 24 hours.
-                  No card required to submit.
+                  No payment now. You&apos;ll hear from us first when Bedrock releases,
+                  with final materials and pricing confirmed.
                 </p>
 
               </form>

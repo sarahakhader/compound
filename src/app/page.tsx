@@ -202,12 +202,14 @@ const plLogoRef = useRef<SVGSVGElement>(null)
       })
 
       /* Big headlines: words rise out of a mask, then drift with a gentle parallax */
-      document.querySelectorAll<HTMLElement>(".wwd-headline, .fs-headline, .fcta-headline, .wed-body").forEach(el => {
+      document.querySelectorAll<HTMLElement>(".hod-title, .wwd-headline, .fs-headline, .bdr-title, .fcta-headline, .wed-body").forEach(el => {
         const words = splitWords(el)
         gsap.from(words, {
           yPercent: 115, rotate: 4, duration: 1.1, ease: "power4.out", stagger: 0.06,
           scrollTrigger: { trigger: el, start: "top 88%" },
         })
+        // headings sitting right under a label skip the drift so they never overlap it
+        if (el.matches(".hod-title, .bdr-title")) return
         gsap.fromTo(el, { y: 50 }, {
           y: -50, ease: "none",
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 },
@@ -251,6 +253,20 @@ const plLogoRef = useRef<SVGSVGElement>(null)
     gsap.from(".fs-item", {
       scrollTrigger: { trigger: ".fs-grid", start: "top 85%" },
       opacity: 0, duration: 0.9, ease: "power2.out", stagger: 0.1,
+    })
+
+    /* House of Design + Bedrock */
+    gsap.from(".hod-card", {
+      scrollTrigger: { trigger: ".hod-grid", start: "top 85%" },
+      opacity: 0, y: 40, duration: 0.9, ease: "power3.out", stagger: 0.12, clearProps: "transform",
+    })
+    gsap.from(".bdr-media img", {
+      scrollTrigger: { trigger: "#bedrock", start: "top 80%" },
+      scale: 1.12, opacity: 0, duration: 1.4, ease: "power3.out",
+    })
+    gsap.from(".bdr-eyebrow, .bdr-sub, .bdr-meta, .bdr-status", {
+      scrollTrigger: { trigger: "#bedrock", start: "top 75%" },
+      opacity: 0, y: 20, duration: 0.8, ease: "power3.out", stagger: 0.1,
     })
 
     /* Final CTA */
@@ -327,6 +343,8 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           company:   data.get("company"),
           email:     data.get("email"),
           message:   data.get("message"),
+          budget:    data.get("budget"),
+          timeline:  data.get("timeline"),
         }),
       })
 
@@ -436,6 +454,29 @@ const plLogoRef = useRef<SVGSVGElement>(null)
           <span>FOR THOSE WHO NOTICE</span><span className="dot">★</span>
         </div>
       </div>
+
+      {/* ══ HOUSE OF DESIGN: three divisions ═══════════ */}
+      <section id="house" className="hod-section">
+        <div className="hod-head">
+          <p className="hod-eyebrow">C O M P O U N D</p>
+          <h2 className="hod-title">House of <em>Design</em></h2>
+          <p className="hod-intro">One house, three divisions. Each translates the same philosophy into a different form.</p>
+        </div>
+        <div className="hod-grid">
+          {[
+            { n: "01", name: "Studio",   href: "/studio",   body: "Spaces, brands, creative direction and experiences." },
+            { n: "02", name: "Objects",  href: "/objects",  body: "Physical collections, textiles and material experimentation." },
+            { n: "03", name: "Universe", href: "/universe", body: "Digital worlds, culture, research and imagination." },
+          ].map(d => (
+            <Link key={d.name} href={d.href} className="hod-card">
+              <span className="hod-num">{d.n}</span>
+              <span className="hod-name">{d.name}</span>
+              <span className="hod-body">{d.body}</span>
+              <span className="hod-go">Enter <span aria-hidden>↗</span></span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* ══ ABOUT ══════════════════════════════════ */}
       <section id="about">
@@ -609,14 +650,35 @@ const plLogoRef = useRef<SVGSVGElement>(null)
 
       {/* ══ FIVE SENSES ══════════════════════════════ */}
       <section id="five-senses" className="fs-section">
+        <p className="fs-eyebrow">The Compound Method</p>
         <h2 className="fs-headline">Designing the <em>five senses.</em></h2>
         <p className="fs-intro">Compound doesn&apos;t only design how something looks, we focus on all the senses possible.</p>
         <div className="fs-grid">
-          <div className="fs-item"><span className="fs-word">Sight</span><span className="fs-desc">Colour, form, composition.</span></div>
-          <div className="fs-item"><span className="fs-word">Touch</span><span className="fs-desc">Material, texture, tactility.</span></div>
-          <div className="fs-item"><span className="fs-word">Sound</span><span className="fs-desc">Music, acoustics, atmosphere.</span></div>
-          <div className="fs-item"><span className="fs-word">Scent</span><span className="fs-desc">Floral, environmental, sensory memory.</span></div>
-          <div className="fs-item"><span className="fs-word">Taste</span><span className="fs-desc">Food, drink, presentation.</span></div>
+          <div className="fs-item"><span className="fs-word">Sight</span><span className="fs-desc">Colour, lighting, composition.</span></div>
+          <div className="fs-item"><span className="fs-word">Touch</span><span className="fs-desc">Textiles, furniture, surfaces.</span></div>
+          <div className="fs-item"><span className="fs-word">Sound</span><span className="fs-desc">Music, acoustics, rhythm.</span></div>
+          <div className="fs-item"><span className="fs-word">Scent</span><span className="fs-desc">Florals, fragrance, environment.</span></div>
+          <div className="fs-item"><span className="fs-word">Taste</span><span className="fs-desc">Food, presentation, culinary direction.</span></div>
+        </div>
+        <p className="fs-method">Five senses. One composed atmosphere. Applied to every project we design.</p>
+      </section>
+
+      {/* ══ FEATURED OBJECT: BEDROCK ══════════════════ */}
+      <section id="bedrock" className="bdr-section">
+        <div className="bdr-media">
+          <img src="/blankets/BB1AF208-8C25-4288-8121-BD95818FAEA7_p1.jpg" alt="Bedrock blanket in Molten with purple fringe" loading="lazy" />
+        </div>
+        <div className="bdr-text">
+          <p className="bdr-eyebrow">Stratum I · Object 001</p>
+          <h2 className="bdr-title">Bedrock.</h2>
+          <p className="bdr-sub">The architecture of warmth, weight, and atmosphere.</p>
+          <p className="bdr-meta">Designed by Compound<br />Toronto · 2026</p>
+          <p className="bdr-status">Pre-launch · Waitlist open</p>
+          <Link href="/objects" className="cta-link bdr-cta">
+            <span className="cta-word">Discover</span>
+            <span className="cta-word">the collection</span>
+            <span className="cta-arrow">↗</span>
+          </Link>
         </div>
       </section>
 
@@ -650,6 +712,26 @@ const plLogoRef = useRef<SVGSVGElement>(null)
             <div className="field"><label>Last Name *</label><input name="lastName" type="text" required autoComplete="family-name" /><div className="field-line" /></div>
             <div className="field"><label>Company</label><input name="company" type="text" autoComplete="organization" /><div className="field-line" /></div>
             <div className="field"><label>Email *</label><input name="email" type="email" required autoComplete="email" /><div className="field-line" /></div>
+            <div className="field"><label>Project Budget</label>
+              <select name="budget" defaultValue="">
+                <option value="" disabled>Select a range</option>
+                <option>Under $2,500</option>
+                <option>$2,500 to $5,000</option>
+                <option>$5,000 to $10,000</option>
+                <option>$10,000 to $25,000</option>
+                <option>$25,000+</option>
+                <option>Not sure yet</option>
+              </select><div className="field-line" /></div>
+            <div className="field"><label>Timeline</label>
+              <select name="timeline" defaultValue="">
+                <option value="" disabled>When is it happening?</option>
+                <option>Within 1 month</option>
+                <option>1 to 3 months</option>
+                <option>3 to 6 months</option>
+                <option>6 to 12 months</option>
+                <option>12+ months</option>
+                <option>Flexible</option>
+              </select><div className="field-line" /></div>
             <div className="field"><label>Message</label><textarea name="message" rows={1} autoComplete="off" /><div className="field-line" /></div>
             <button className="f-submit" type="submit" disabled={submitState === "sending" || submitState === "sent"}>{submitLabel}</button>
           </form>
