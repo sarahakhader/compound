@@ -333,8 +333,15 @@ nav {
 
 /* ABOUT */
 #about {
-  background: var(--molten); color: var(--smoked-plum);
+  color: var(--smoked-plum);
   padding: 7rem 2.5rem 6rem; position: relative; overflow: hidden;
+  background:
+    linear-gradient(rgba(204,74,18,.7), rgba(204,74,18,.7)),
+    var(--molten) url('/about-grid.jpg') center / cover no-repeat;
+}
+/* desktop: image holds still while the content scrolls over it */
+@media (hover: hover) and (min-width: 900px) {
+  #about { background-attachment: scroll, fixed; }
 }
 .about-logo-float {
   position: absolute; right: -4vw; top: 50%;
