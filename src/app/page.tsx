@@ -13,8 +13,6 @@ const HELLOS = [
   "你好", "مرحبا", "नमस्ते", "Sawubona", "Привет",
 ]
 
-/* Homepage shows a short preview; the full set lives at /work */
-
 function CyclingHello() {
   const [index, setIndex] = useState(0)
   useEffect(() => {

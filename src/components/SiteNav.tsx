@@ -25,7 +25,6 @@ export function SiteNav() {
         <ul className="m-links">
           <li><Link href="/studio" onClick={close}>Studio</Link></li>
           <li><Link href="/services" onClick={close}>Services</Link></li>
-          <li><Link href="/work" onClick={close}>Work</Link></li>
           <li><Link href="/objects" onClick={close}>Objects</Link></li>
           <li><Link href="/universe" onClick={close}>Universe</Link></li>
           <li><a href={contact} onClick={close}>Contact</a></li>
