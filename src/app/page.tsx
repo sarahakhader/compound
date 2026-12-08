@@ -483,7 +483,11 @@ const plLogoRef = useRef<SVGSVGElement>(null)
                 <span className="letter-paper" aria-hidden />
                 <span className="letter-pocket" aria-hidden />
                 <span className="letter-flap" aria-hidden />
-                <span className="letter-seal" aria-hidden>C</span>
+                <span className="letter-seal" aria-hidden>
+                  <svg viewBox="0 0 64 40" className="letter-seal-cloud">
+                    <path d="M16 38h34a12 12 0 0 0 1.6-23.9A16 16 0 0 0 21 11.2 13.4 13.4 0 0 0 16 38z" fill="currentColor"/>
+                  </svg>
+                </span>
                 <span className="letter-title">So, What is <em>Compound?</em></span>
                 <span className="letter-hint">Click to open the letter</span>
               </button>
